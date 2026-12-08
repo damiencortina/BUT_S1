@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /home/damiencortina/BUT_clean/S1/web/TP/tp4/.venv
+set -gx VIRTUAL_ENV /home/damiencortina/BUT/S1/web/TP/tp4/.venv
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

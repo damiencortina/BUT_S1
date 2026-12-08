@@ -2,6 +2,7 @@ import java.util.Arrays;
 import java.util.Random;
 
 public class Exercice2 {
+
     public static void main(String[] args){
         int[] intArray = {1,2,3,4,5};
         int[] shuffledArray = Exercice2.shuffle(intArray);
@@ -18,6 +19,5 @@ public class Exercice2 {
             intArray = Exercice1.supprElement(intArray, x);
             remainingElements--;
         }
-        return shuffledArray;
     }
 }

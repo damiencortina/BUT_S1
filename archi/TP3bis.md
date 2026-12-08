@@ -16,3 +16,10 @@ Permet d'analyser le réseau
 
 > Attention quand on modifie le groupe du user courant, il faut fermer la session et la rouvrir ou alors `su user` pour se conncter sur sois même (valable uniquemenet dans la fenètre de terminal dans laquelle la commande est lancée)
 
+### Filezilla
+
+Peut fonctionner via FTP ou SSH
+
+### SSH
+
+**ssh** contrairement à ftp et telnet est sécurisé (un renifleur comme wireshark permet de voir l'identifiant et le mot de passe passer sur le reseau)

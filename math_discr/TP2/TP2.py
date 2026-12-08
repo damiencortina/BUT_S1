@@ -1,3 +1,4 @@
+import sys
 from math import *
 
 # === Question 1 === #
@@ -97,8 +98,204 @@ def chiffres(n,debut,fin):
     n = derniersChiffres(n, fin-debut+1)
     return n
 
-print(chiffres(4312342,2,4))
-print(chiffres(4312342,2,12))
-print(chiffres(456345234, 3, 6))
-print(chiffres(456345234, 7, 28))
-print(chiffres(456345234, 7, 9))
+#print(chiffres(4312342,2,4))
+#print(chiffres(4312342,2,12))
+#print(chiffres(456345234, 3, 6))
+#print(chiffres(456345234, 7, 28))
+#print(chiffres(456345234, 7, 9))
+
+
+# === Partie 2 === #
+
+# === Question 1 === #
+
+def quotient(a,b):
+    a, b = abs(a), abs(b)
+    if b == 0:
+        print("error : div by 0")
+        return
+    q = 0
+    while(a>=b):
+        a -= b
+        q+=1
+    return q
+
+#print(quotient(11,5))
+#print(quotient(38,3))
+#print(quotient(1,3))
+
+def rest(a,b):
+    a, b = abs(a), abs(b)
+    if b == 0:
+        print("error : div by 0")
+        return
+    while(a>=b):
+        a -= b
+    return a
+
+#print(rest(11,5))
+#print(rest(38,3))
+#print(rest(1,3))
+
+def div(a,b):
+    a, b = abs(a), abs(b)
+    if b == 0:
+        print("error : div by 0")
+        return
+    q = 0
+    while(a>=b):
+        a -= b
+        q+=1
+    return q, a
+
+#print(div(11,5))
+#print(div(38,3))
+#print(div(35,7))
+#print(div(1,3))
+#print(div(53,0))
+
+#print(7**10000000%83) # lag > 1s
+
+#print(rest(7**12,83)) # lag > 1s
+
+# ---> Notre algo est TROP naïf
+
+def quotient2(a,b):
+    sys.set_int_max_str_digits(100000)
+    size = len(str(a))
+    q=0
+    while(a>=b):
+        p = 10**size
+        while(a>=b*p):
+            a-= b*p
+            q+=p
+        size-=1
+    return q
+
+#print(quotient2(15,3))
+#print(quotient2(7**12,83))
+#print(7**12//83)
+
+def reste2(a,b):
+    sys.set_int_max_str_digits(100000)
+    size = len(str(a))
+    while(a>=b):
+        p = 10**size
+        while(a>=b*p):
+            a-= b*p
+        size-=1
+    return a
+
+# print(reste2(7**10000, 83))
+
+# L'algorythme est bien plus efficace
+
+# Toute expression mathématique en informatique peut être exprimé en opérations plus simples, on peut ainsi redescendre jusqu'aux portes logiques
+
+# BONUS : demander à une IA comment ça se fait qu'on n'est pas encore au niveau de la fonction pyhton de base (optimisation au niveau du binaire ?)
+
+
+
+def div2(a,b):
+    a, b = abs(a), abs(b)
+    sys.set_int_max_str_digits(100000)
+    size = len(str(a))
+    q=0
+    while(a>=b):
+        p = 10**size
+        while(a>=b*p):
+            a-= b*p
+            q+=p
+        size-=1
+    return q, a
+
+#print(div2(7**10000, 83))
+#print(div2(15,4))
+#print(div2(15,5))
+#print(div2(1,3))
+
+
+def reste3(a,b):
+    sys.set_int_max_str_digits(100000)
+    size = len(str(a))
+    p = 10**size
+    while(a>=b):
+        bp = b*p
+        while(a>=bp):
+            a-= bp
+        size-=1
+        p//=10
+    return a
+
+#print(reste2(7**100000, 83))
+#print(reste3(7**100000, 83))
+
+# Plus performant que la version précédente (on peut multiplier l'exposant de a par 10)
+
+
+def quotientneg(a,b):
+    q,r=div2(a,b)
+    if(r==0):
+        if(a>=0 and b>0):
+            return q
+        if(a<0 and b<0):
+            return q
+        if(a>=0 and b<0):
+            return -q
+        if(a<0 and b<0):
+            return -q
+    else:
+        if(a>=0 and b>0):
+            return q
+        if(a<0 and b<0):
+            return -q-1
+        if(a>=0 and b<0):
+            return -q
+        if(a<0 and b<0):
+            return q+1
+
+
+def restneg(a,b):
+    q,r=div2(a,b)
+    if(r!=0):
+        if(a>=0 and b>0):
+            return r
+        if(a<0 and b<0):
+            return b-r
+        if(a>=0 and b<0):
+            return r
+        if(a<0 and b<0):
+            return -b-r
+    else:
+        return 0
+
+def divneg(a,b):
+    q,r=div2(a,b)
+    if(r==0):
+        if(a>=0 and b>0):
+            return q,r
+        if(a<0 and b<0):
+            return q, b-r
+        if(a>=0 and b<0):
+            return -q, r
+        if(a<0 and b>0):
+            return -q, -b-r
+    else:
+        if(a>=0 and b>0):
+            return q,r
+        if(a<0 and b<0):
+            return -q-1,r
+        if(a>=0 and b<0):
+            return -q,r
+        if(a<0 and b>0):
+            return q+1,r
+
+
+print(divneg(59,7))
+print(divneg(-59,7))
+print(divneg(59,-7))
+print(divneg(-59,-7))
+print(divneg(56,7))
+print(divneg(-56,7))
+print(divneg(56,-7))
+print(divneg(-56,-7))

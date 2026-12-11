@@ -1,16 +1,17 @@
 def transposee(A):
-    width = len(A[0])
-    height = len(A)
-    ATransposee = []
+    a_transposee = []
     for lineKey, lineValue in enumerate(A) :
         for columnKey, columnValue in enumerate(lineValue) :
             if(lineKey == 0):
-                ATransposee.append([])
-            ATransposee[columnKey].append(columnValue)
-    return ATransposee
+                a_transposee.append([])
+            a_transposee[columnKey].append(columnValue)
+    return a_transposee
 
 def produit(A,B):
     C = []
     for lineKey, lineValue in enumerate(A):
         for columnKey, columnValue in enumerate(A):
+            line = lineValue
+            value = 0
+            for
             

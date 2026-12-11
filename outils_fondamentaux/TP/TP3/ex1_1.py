@@ -1,4 +1,4 @@
-from function.naif import evaluer_naif
+from functions import evaluer_naif
 import timeit
 
 print(evaluer_naif([2, 3, 0, 5], 2))

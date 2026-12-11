@@ -1,4 +1,4 @@
-from function.horner import evaluer
+from functions import evaluer
 import timeit
 
 print(evaluer([2, 3, 0, 5], 2))
